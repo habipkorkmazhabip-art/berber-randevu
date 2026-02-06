@@ -3,85 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Golden Cuts | Randevu Sistemi</title>
+    <title>Golden Cuts | Canlı Randevu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         body { background-color: #0f0f0f; color: #ffffff; }
         .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #f1d57e 100%); }
-        .card-bg { background-color: #1a1a1a; border: 1px solid #333; }
-        .selected-card { border-color: #D4AF37; background-color: #262626; }
+        .card-bg { background-color: #1a1a1a; border: 1px solid #333; cursor: pointer; transition: 0.3s; }
+        .selected { border: 2px solid #D4AF37 !important; background-color: #262626; }
     </style>
 </head>
 <body class="pb-10">
-
-    <div class="max-w-md mx-auto p-5">
-        <div class="flex justify-between items-center mb-10">
-            <div>
-                <h1 class="text-3xl font-black text-white tracking-tighter italic">GOLDEN CUTS</h1>
-                <p class="text-gray-500 text-sm">Profesyonel Erkek Bakımı</p>
-            </div>
-            <div class="w-12 h-12 rounded-2xl gold-gradient flex items-center justify-center shadow-lg shadow-yellow-500/20">
-                <i class="fas fa-cut text-black text-xl"></i>
-            </div>
+    <div class="max-w-md mx-auto p-5 text-center">
+        <h1 class="text-3xl font-black text-white italic mb-10 tracking-tighter">GOLDEN CUTS</h1>
+        
+        <div class="card-bg p-6 rounded-2xl mb-8 selected">
+            <h3 class="font-bold text-xl">Saç Kesimi & Stil</h3>
+            <p class="text-yellow-500 font-bold text-lg mt-2">300 TL</p>
         </div>
 
-        <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
-            <i class="fas fa-concierge-bell text-yellow-500 text-sm"></i> Hizmet Seçin
-        </h2>
-        <div class="grid gap-3 mb-8">
-            <div class="card-bg p-4 rounded-2xl flex justify-between items-center hover:scale-[1.02] transition-all cursor-pointer selected-card">
-                <div>
-                    <h3 class="font-bold">Saç Kesimi & Stil</h3>
-                    <p class="text-xs text-gray-500">45 Dakika</p>
-                </div>
-                <div class="text-yellow-500 font-bold">300 TL</div>
-            </div>
-            <div class="card-bg p-4 rounded-2xl flex justify-between items-center hover:scale-[1.02] transition-all cursor-pointer">
-                <div>
-                    <h3 class="font-bold">Sakal Tasarımı</h3>
-                    <p class="text-xs text-gray-400">20 Dakika</p>
-                </div>
-                <div class="text-yellow-500 font-bold">150 TL</div>
-            </div>
-        </div>
-
-        <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
-            <i class="fas fa-users text-yellow-500 text-sm"></i> Berber Seçin
-        </h2>
-        <div class="flex gap-4 overflow-x-auto pb-4 mb-8">
-            <div class="flex-shrink-0 text-center">
-                <div class="w-20 h-20 rounded-2xl bg-gray-800 mb-2 border-2 border-yellow-500 flex items-center justify-center overflow-hidden">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Barber">
-                </div>
-                <p class="text-sm font-semibold">Barış</p>
-                <p class="text-[10px] text-gray-500">Usta</p>
-            </div>
-            <div class="flex-shrink-0 text-center opacity-40">
-                <div class="w-20 h-20 rounded-2xl bg-gray-800 mb-2 border border-gray-700 flex items-center justify-center overflow-hidden">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Mert" alt="Barber">
-                </div>
-                <p class="text-sm font-semibold text-gray-500">Mert</p>
-            </div>
-        </div>
-
-        <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
-            <i class="fas fa-clock text-yellow-500 text-sm"></i> Saat Seçin
-        </h2>
-        <div class="grid grid-cols-3 gap-2 mb-10">
-            <div class="bg-gray-800 py-2 rounded-xl text-center text-sm font-bold border border-gray-700">14:00</div>
-            <div class="gold-gradient py-2 rounded-xl text-center text-sm font-bold text-black border border-yellow-500">14:45</div>
-            <div class="bg-gray-800 py-2 rounded-xl text-center text-sm font-bold border border-gray-700">15:30</div>
-        </div>
-
-        <button onclick="bookingSuccess()" class="w-full gold-gradient text-black font-black py-5 rounded-2xl shadow-xl shadow-yellow-500/10 active:scale-95 transition-transform uppercase tracking-widest">
-            Randevuyu Onayla
+        <button onclick="sendWhatsApp()" class="w-full gold-gradient text-black font-black py-5 rounded-2xl shadow-xl uppercase tracking-widest hover:scale-105 transition-transform">
+            <i class="fab fa-whatsapp mr-2"></i> WhatsApp ile Randevu Al
         </button>
     </div>
 
     <script>
-        function bookingSuccess() {
-            alert('Tebrikler! Randevu talebiniz başarıyla alındı. \nBarış Usta seni bekliyor olacak!');
+        function sendWhatsApp() {
+            // BURAYA KENDİ TELEFON NUMARANI YAZ (Başına 90 ekleyerek)
+            const myNumber = "905XXXXXXXXX"; 
+            const text = "Merhaba Golden Cuts! Web siteniz üzerinden randevu almak istiyorum.";
+            window.open("https://wa.me/" + myNumber + "?text=" + encodeURIComponent(text), "_blank");
         }
     </script>
 </body>
